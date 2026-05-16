@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0.0",
+  "contextUuid": "c8e8f3b2-3a4f-4f0c-9c2a-1f7a3c6e9d10",
+  "metadata": {
+    "createdAt": "2026-05-16T09:00:00+10:00",
+    "lastModified": "2026-05-16T09:00:00+10:00",
+    "version": 1,
+    "preparedBy": { "partyId": "party-consultant-jb" },
+    "remarks": "Initial context document prepared for ISO 27001:2022 readiness."
+  },
+  "organisation": {
+    "name": "Cerule Health Pty Ltd",
+    "tradingNames": ["Cerule"],
+    "registrationIds": [
+      { "scheme": "ABN", "value": "12 345 678 901" },
+      { "scheme": "ACN", "value": "123 456 789" }
+    ],
+    "type": "saas-b2b",
+    "size": "medium",
+    "legalForm": "proprietary-limited",
+    "ownership": "vc-backed",
+    "geography": {
+      "headquarters": "AU-NSW",
+      "operatingCountries": ["AU", "NZ"],
+      "customerCountries": ["AU", "NZ"],
+      "dataResidencyConstraints": [
+        "All Australian customer health data must be stored in AU regions",
+        "No transfer of identified patient data outside AU/NZ"
+      ]
+    }
+  },
+  "industry": {
+    "primary": {
+      "scheme": "ANZSIC-2006",
+      "code": "7000",
+      "label": "Computer System Design and Related Services",
+      "sector": "Information Technology"
+    },
+    "secondary": [
+      {
+        "scheme": "ANZSIC-2006",
+        "code": "8511",
+        "label": "General Practice Medical Services",
+        "sector": "Health Care and Social Assistance"
+      },
+      {
+        "scheme": "GICS",
+        "code": "35102015",
+        "label": "Health Care Technology",
+        "sector": "Health Care"
+      }
+    ],
+    "regulatoryProfile": [
+      {
+        "regime": "Privacy Act 1988 (Cth)",
+        "jurisdiction": "AU",
+        "applicability": "primary",
+        "notes": "Handles health information; APP 11 obligations and Notifiable Data Breaches scheme apply."
+      },
+      {
+        "regime": "My Health Records Act 2012",
+        "jurisdiction": "AU",
+        "applicability": "secondary",
+        "notes": "Indirect — applies via customer integrations with the My Health Record system."
+      },
+      {
+        "regime": "Privacy Act 2020",
+        "jurisdiction": "NZ",
+        "applicability": "primary",
+        "notes": "NZ customers require equivalent treatment of health information."
+      },
+      {
+        "regime": "HIPAA",
+        "jurisdiction": "US",
+        "applicability": "monitoring",
+        "notes": "Not currently in scope; monitored ahead of potential US expansion."
+      }
+    ]
+  },
+  "structure": {
+    "totalHeadcount": 85,
+    "contractorHeadcount": 8,
+    "remotePercentage": 70,
+    "teams": [
+      { "id": "team-executive", "name": "Executive", "function": "executive", "headcount": 5 },
+      { "id": "team-engineering", "name": "Engineering", "function": "engineering", "headcount": 32, "leadRoleId": "role-vp-engineering" },
+      { "id": "team-platform", "name": "Platform & SRE", "function": "platform", "headcount": 6, "parentTeamId": "team-engineering" },
+      { "id": "team-security", "name": "Security", "function": "security", "headcount": 3, "leadRoleId": "role-ciso" },
+      { "id": "team-product", "name": "Product", "function": "product", "headcount": 8 },
+      { "id": "team-customer-success", "name": "Customer Success", "function": "customer-success", "headcount": 12 },
+      { "id": "team-sales", "name": "Sales & Marketing", "function": "sales", "headcount": 10 },
+      { "id": "team-finance", "name": "Finance", "function": "finance", "headcount": 4, "leadRoleId": "role-cfo" },
+      { "id": "team-people", "name": "People & Culture", "function": "human-resources", "headcount": 3, "leadRoleId": "role-head-of-people" },
+      { "id": "team-legal", "name": "Legal & Privacy", "function": "legal", "headcount": 2, "leadRoleId": "role-dpo" }
+    ],
+    "roles": [
+      {
+        "id": "role-ceo",
+        "title": "Chief Executive Officer",
+        "shortTitle": "CEO",
+        "category": "executive",
+        "teamId": "team-executive",
+        "filled": true
+      },
+      {
+        "id": "role-cto",
+        "title": "Chief Technology Officer",
+        "shortTitle": "CTO",
+        "category": "executive",
+        "teamId": "team-executive",
+        "reportsToRoleId": "role-ceo",
+        "filled": true
+      },
+      {
+        "id": "role-vp-engineering",
+        "title": "VP of Engineering",
+        "shortTitle": "VPE",
+        "category": "engineering",
+        "teamId": "team-engineering",
+        "reportsToRoleId": "role-cto",
+        "filled": true
+      },
+      {
+        "id": "role-ciso",
+        "title": "Chief Information Security Officer (fractional)",
+        "shortTitle": "CISO",
+        "category": "security",
+        "teamId": "team-security",
+        "reportsToRoleId": "role-cto",
+        "filled": true,
+        "fractional": true,
+        "responsibilities": [
+          "Owns the ISMS and SoA",
+          "Chairs the Security Steering Committee",
+          "Approves risk acceptance up to medium"
+        ]
+      },
+      {
+        "id": "role-dpo",
+        "title": "Data Protection Officer",
+        "shortTitle": "DPO",
+        "category": "privacy",
+        "teamId": "team-legal",
+        "reportsToRoleId": "role-ceo",
+        "filled": true
+      },
+      {
+        "id": "role-cfo",
+        "title": "Chief Financial Officer",
+        "shortTitle": "CFO",
+        "category": "executive",
+        "teamId": "team-finance",
+        "reportsToRoleId": "role-ceo",
+        "filled": true
+      },
+      {
+        "id": "role-head-of-people",
+        "title": "Head of People & Culture",
+        "shortTitle": "Head of People",
+        "category": "human-resources",
+        "teamId": "team-people",
+        "reportsToRoleId": "role-ceo",
+        "filled": true
+      },
+      {
+        "id": "role-platform-lead",
+        "title": "Platform & SRE Lead",
+        "category": "engineering",
+        "teamId": "team-platform",
+        "reportsToRoleId": "role-vp-engineering",
+        "filled": true
+      }
+    ],
+    "governance": {
+      "board": { "exists": true, "size": 5, "independentDirectors": 2 },
+      "committees": [
+        { "name": "Audit", "cadence": "quarterly", "chairRoleId": "role-cfo" },
+        { "name": "Risk", "cadence": "quarterly", "chairRoleId": "role-ceo", "memberRoleIds": ["role-cto", "role-ciso", "role-cfo", "role-dpo"] },
+        { "name": "Security Steering", "cadence": "monthly", "chairRoleId": "role-ciso", "memberRoleIds": ["role-cto", "role-vp-engineering", "role-platform-lead", "role-dpo"] }
+      ]
+    }
+  },
+  "techStack": [
+    { "id": "tech-okta", "category": "identity-and-access-management", "vendor": "Okta", "product": "Workforce Identity Cloud", "deployment": "saas", "purpose": "SSO and lifecycle management for all employees and contractors", "ownerRoleId": "role-ciso", "ownerTeamId": "team-security", "criticality": "mission-critical", "dataSensitivity": "confidential", "containsPersonalData": true, "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.5.15", "A.5.16", "A.5.17", "A.5.18", "A.8.2", "A.8.3", "A.8.5"], "lifecycleStatus": "production" },
+    { "id": "tech-1password", "category": "secrets-management", "vendor": "1Password", "product": "1Password Business", "deployment": "saas", "purpose": "Shared and individual credential vaulting for non-engineering staff", "ownerRoleId": "role-ciso", "criticality": "business-critical", "dataSensitivity": "restricted", "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.5.17", "A.8.5"], "lifecycleStatus": "production" },
+    { "id": "tech-vault", "category": "secrets-management", "vendor": "HashiCorp", "product": "Vault Enterprise", "deployment": "self-hosted-cloud", "purpose": "Runtime secrets for application and infrastructure", "ownerTeamId": "team-platform", "criticality": "mission-critical", "dataSensitivity": "restricted", "regions": ["aws-ap-southeast-2"], "supportingControls": ["A.5.17", "A.8.24", "A.8.25"], "lifecycleStatus": "production" },
+    { "id": "tech-crowdstrike", "category": "endpoint-detection-and-response", "vendor": "CrowdStrike", "product": "Falcon", "deployment": "saas", "purpose": "EDR across all employee endpoints", "ownerRoleId": "role-ciso", "criticality": "business-critical", "dataSensitivity": "confidential", "supportingControls": ["A.8.7", "A.8.16", "A.5.25"], "lifecycleStatus": "production" },
+    { "id": "tech-kandji", "category": "endpoint-management-mdm", "vendor": "Kandji", "product": "Kandji", "deployment": "saas", "purpose": "macOS MDM, configuration, and patch management", "ownerTeamId": "team-platform", "criticality": "business-critical", "ssoIntegrated": true, "supportingControls": ["A.8.1", "A.8.8", "A.8.9", "A.8.19"], "lifecycleStatus": "production" },
+    { "id": "tech-wiz", "category": "cloud-security-posture-management", "vendor": "Wiz", "product": "Wiz CNAPP", "deployment": "saas", "purpose": "Cloud configuration monitoring, vulnerability scanning, and runtime threat detection across AWS", "ownerTeamId": "team-security", "criticality": "business-critical", "supportingControls": ["A.8.8", "A.8.9", "A.8.16", "A.8.22"], "lifecycleStatus": "production" },
+    { "id": "tech-snyk", "category": "application-security-testing", "vendor": "Snyk", "product": "Snyk Enterprise", "deployment": "saas", "purpose": "SAST, SCA, and container image scanning integrated into CI/CD", "ownerTeamId": "team-platform", "criticality": "important", "supportingControls": ["A.8.25", "A.8.28", "A.8.29"], "lifecycleStatus": "production" },
+    { "id": "tech-datadog", "category": "siem-and-log-management", "vendor": "Datadog", "product": "Cloud SIEM + Logs + APM", "deployment": "saas", "purpose": "Unified observability, logging, and detection for production estate", "ownerTeamId": "team-platform", "criticality": "mission-critical", "dataSensitivity": "confidential", "regions": ["us1.datadoghq.com"], "supportingControls": ["A.8.15", "A.8.16", "A.5.25"], "lifecycleStatus": "production" },
+    { "id": "tech-github", "category": "source-code-management", "vendor": "GitHub", "product": "GitHub Enterprise Cloud", "deployment": "saas", "purpose": "Source code repository, code review, and SAST via Advanced Security", "ownerTeamId": "team-engineering", "criticality": "mission-critical", "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.8.4", "A.8.28", "A.8.32"], "lifecycleStatus": "production" },
+    { "id": "tech-github-actions", "category": "ci-cd", "vendor": "GitHub", "product": "GitHub Actions", "deployment": "saas", "purpose": "Continuous integration and deployment pipelines", "ownerTeamId": "team-platform", "criticality": "business-critical", "supportingControls": ["A.8.31", "A.8.32"], "lifecycleStatus": "production" },
+    { "id": "tech-terraform-cloud", "category": "infrastructure-as-code", "vendor": "HashiCorp", "product": "Terraform Cloud", "deployment": "saas", "purpose": "Infrastructure provisioning and drift detection for AWS", "ownerTeamId": "team-platform", "criticality": "business-critical", "supportingControls": ["A.8.9", "A.8.32"], "lifecycleStatus": "production" },
+    { "id": "tech-aws", "category": "cloud-iaas", "vendor": "Amazon Web Services", "product": "AWS", "deployment": "iaas", "purpose": "Primary production cloud", "ownerTeamId": "team-platform", "criticality": "mission-critical", "dataSensitivity": "restricted", "regions": ["ap-southeast-2"], "containsPersonalData": true, "containsRegulatedData": true, "supportingControls": ["A.5.23", "A.8.20", "A.8.22"], "lifecycleStatus": "production" },
+    { "id": "tech-google-workspace", "category": "productivity-suite", "vendor": "Google", "product": "Workspace Enterprise Standard", "deployment": "saas", "purpose": "Email, drive, docs for all staff", "ownerRoleId": "role-ciso", "criticality": "business-critical", "dataSensitivity": "confidential", "containsPersonalData": true, "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.5.14", "A.8.12"], "lifecycleStatus": "production" },
+    { "id": "tech-slack", "category": "communication-and-collaboration", "vendor": "Slack", "product": "Slack Enterprise Grid", "deployment": "saas", "purpose": "Internal messaging", "ownerRoleId": "role-ciso", "criticality": "important", "dataSensitivity": "confidential", "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.5.14"], "lifecycleStatus": "production" },
+    { "id": "tech-zoom", "category": "video-conferencing", "vendor": "Zoom", "product": "Zoom Business", "deployment": "saas", "purpose": "Video meetings (internal and external)", "criticality": "important", "ssoIntegrated": true, "lifecycleStatus": "production" },
+    { "id": "tech-salesforce", "category": "crm", "vendor": "Salesforce", "product": "Sales Cloud", "deployment": "saas", "purpose": "Sales pipeline and customer record of truth", "ownerTeamId": "team-sales", "criticality": "important", "dataSensitivity": "confidential", "containsPersonalData": true, "ssoIntegrated": true, "lifecycleStatus": "production" },
+    { "id": "tech-xero", "category": "accounting", "vendor": "Xero", "product": "Xero", "deployment": "saas", "purpose": "General ledger and accounts payable", "ownerTeamId": "team-finance", "criticality": "important", "ssoIntegrated": false, "mfaEnforced": true, "lifecycleStatus": "production" },
+    { "id": "tech-employment-hero", "category": "hris", "vendor": "Employment Hero", "product": "Employment Hero Platform", "deployment": "saas", "purpose": "HRIS and payroll", "ownerTeamId": "team-people", "criticality": "important", "dataSensitivity": "restricted", "containsPersonalData": true, "ssoIntegrated": true, "mfaEnforced": true, "supportingControls": ["A.6.1", "A.6.2", "A.6.5"], "lifecycleStatus": "production" },
+    { "id": "tech-jira", "category": "project-management", "vendor": "Atlassian", "product": "Jira Software Cloud", "deployment": "saas", "purpose": "Engineering work tracking", "ownerTeamId": "team-engineering", "criticality": "important", "ssoIntegrated": true, "lifecycleStatus": "production" },
+    { "id": "tech-confluence", "category": "documentation-and-knowledge", "vendor": "Atlassian", "product": "Confluence Cloud", "deployment": "saas", "purpose": "Internal wiki and runbooks", "criticality": "important", "dataSensitivity": "internal", "ssoIntegrated": true, "lifecycleStatus": "production" },
+    { "id": "tech-zendesk", "category": "customer-support", "vendor": "Zendesk", "product": "Zendesk Suite", "deployment": "saas", "purpose": "Customer support ticketing", "ownerTeamId": "team-customer-success", "criticality": "important", "dataSensitivity": "confidential", "containsPersonalData": true, "ssoIntegrated": true, "lifecycleStatus": "production" },
+    { "id": "tech-vanta", "category": "governance-risk-and-compliance", "vendor": "Vanta", "product": "Vanta Platform", "deployment": "saas", "purpose": "Continuous control monitoring and audit evidence collection", "ownerRoleId": "role-ciso", "criticality": "important", "supportingControls": ["A.5.36", "A.5.37"], "lifecycleStatus": "production" },
+    { "id": "tech-logicgate", "category": "risk-register-and-erm", "vendor": "LogicGate", "product": "Risk Cloud", "deployment": "saas", "purpose": "Enterprise risk register and risk treatment workflow", "ownerRoleId": "role-ciso", "criticality": "important", "supportingControls": ["A.5.4", "A.5.6"], "lifecycleStatus": "production" },
+    { "id": "tech-knowbe4", "category": "security-awareness-training", "vendor": "KnowBe4", "product": "KnowBe4 Platform", "deployment": "saas", "purpose": "Security awareness training and phishing simulation", "ownerRoleId": "role-ciso", "criticality": "non-critical", "supportingControls": ["A.6.3"], "lifecycleStatus": "production" },
+    { "id": "tech-upguard", "category": "third-party-risk-management", "vendor": "UpGuard", "product": "Vendor Risk", "deployment": "saas", "purpose": "Continuous monitoring of supplier security posture", "ownerRoleId": "role-ciso", "criticality": "non-critical", "supportingControls": ["A.5.19", "A.5.20", "A.5.21", "A.5.22"], "lifecycleStatus": "production" },
+    { "id": "tech-stripe", "category": "payment-processing", "vendor": "Stripe", "product": "Stripe", "deployment": "saas", "purpose": "Subscription billing and payments", "ownerTeamId": "team-finance", "criticality": "business-critical", "dataSensitivity": "restricted", "containsPersonalData": true, "containsRegulatedData": true, "supportingControls": ["A.5.34", "A.8.24"], "lifecycleStatus": "production" }
+  ]
+}
